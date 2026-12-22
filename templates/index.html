@@ -1,1 +1,76 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information Management System</title>
+</head>
+<body>
+
+    <h1>Student Information Management System</h1>
+
+    <h2>Add Student</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <br><br>
+
+        <input type="text" name="register" placeholder="Register Number" required>
+        <br><br>
+
+        <input type="text" name="department" placeholder="Department" required>
+        <br><br>
+
+        <input type="text" name="year" placeholder="Year" required>
+        <br><br>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <hr>
+
+    <h2>Search Student</h2>
+
+    <form action="/search" method="POST">
+        <input type="text" name="register" placeholder="Enter Register Number" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if result is defined %}
+        <h3>Search Result</h3>
+
+        {% if result %}
+            {% for student in result %}
+                <p>
+                    Name: {{ student.name }} <br>
+                    Register Number: {{ student.register }} <br>
+                    Department: {{ student.department }} <br>
+                    Year: {{ student.year }}
+                </p>
+            {% endfor %}
+        {% else %}
+            <p>Student not found.</p>
+        {% endif %}
+    {% endif %}
+
+    <hr>
+
+    <h2>All Students</h2>
+
+    {% if students %}
+        {% for student in students %}
+            <p>
+                Name: {{ student.name }} <br>
+                Register Number: {{ student.register }} <br>
+                Department: {{ student.department }} <br>
+                Year: {{ student.year }} <br>
+
+                <a href="/delete/{{ student.register }}">Delete</a>
+            </p>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No students added yet.</p>
+    {% endif %}
+
+</body>
+</html>
